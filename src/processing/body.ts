@@ -30,7 +30,7 @@ const SIGNATURE_DELIMITERS = [
 ];
 
 const SIGNATURE_OPENERS =
-	/^(Sent from|Get Outlook|Cheers,|Kind regards,|Best,|Best regards,|Regards,|Thanks,|Thank you,|Warm regards,)/im;
+	/^(?:Sent from\b|Get Outlook\b|(?:Cheers|Kind regards|Best|Best regards|Regards|Thanks|Thank you|Warm regards),\s*$)/i;
 
 /**
  * Strip email signatures. Conservative - only removes content below

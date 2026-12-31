@@ -128,6 +128,19 @@ describe("renderTable", () => {
 		expect(result).toContain("| Alice | 30 |");
 	});
 
+	test("keeps pipes and line breaks inside a single cell", () => {
+		const result = renderTable(
+			["From", "Subject"],
+			[["Bob | Ops", "Prod | API latency\r\nreport"]],
+			new Set([1]),
+		);
+		expect(result.split("\n")).toEqual([
+			"| From | Subject |",
+			"|---|---:|",
+			"| Bob \\| Ops | Prod \\| API latency report |",
+		]);
+	});
+
 	test("supports right-aligned columns", () => {
 		const result = renderTable(["Name", "Count"], [["A", "1"]], new Set([1]));
 		expect(result).toContain("|---:|");

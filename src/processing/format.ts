@@ -84,6 +84,10 @@ export function formatFlags(flags: Set<string>, hasAttachment: boolean): string 
 	return parts.join(" ");
 }
 
+function escapeCell(value: string): string {
+	return value.replace(/[\r\n]+/g, " ").replace(/\|/g, "\\|");
+}
+
 /**
  * Render a markdown table from headers and rows.
  * Supports right-aligned columns via a `rightAlign` set of column indices.
@@ -91,9 +95,9 @@ export function formatFlags(flags: Set<string>, hasAttachment: boolean): string 
 export function renderTable(headers: string[], rows: string[][], rightAlign?: Set<number>): string {
 	const separator = headers.map((_, i) => (rightAlign?.has(i) ? "---:" : "---"));
 	const lines = [
-		`| ${headers.join(" | ")} |`,
+		`| ${headers.map(escapeCell).join(" | ")} |`,
 		`|${separator.join("|")}|`,
-		...rows.map((row) => `| ${row.join(" | ")} |`),
+		...rows.map((row) => `| ${row.map(escapeCell).join(" | ")} |`),
 	];
 	return lines.join("\n");
 }
