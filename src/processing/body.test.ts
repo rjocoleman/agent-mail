@@ -45,6 +45,19 @@ describe("stripSignature", () => {
 		expect(result).toBe("Let me know.");
 	});
 
+	test("keeps sentences starting with a sign-off phrase", () => {
+		const body = "Hi Alice,\nThanks, Tuesday works for me.\nI will send the agenda tomorrow.";
+		expect(stripSignature(body)).toBe(body);
+		expect(stripSignature("Best, in my view, is Tuesday.\nSee you.")).toBe(
+			"Best, in my view, is Tuesday.\nSee you.",
+		);
+	});
+
+	test("still strips standalone sign-offs and mobile footers", () => {
+		expect(stripSignature("Confirmed.\r\nThanks,  \r\nBob")).toBe("Confirmed.");
+		expect(stripSignature("Confirmed.\nSent from my phone")).toBe("Confirmed.");
+	});
+
 	test("does not strip if signature block is too long", () => {
 		const longSig = Array(15).fill("line").join("\n");
 		const body = `Content here.\n-- \n${longSig}`;
